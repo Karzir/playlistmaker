@@ -1,5 +1,3 @@
 package com.example.playlistmakerandroidivachevivan.data.dto
 
-open class BaseResponse {
-    var resultCode = 0
-}
+open class BaseResponse(val resultCode: Int)
