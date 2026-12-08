@@ -1,19 +1,23 @@
 package com.example.playlistmakerandroidivachevivan
 
 import android.app.Application
-import com.example.playlistmakerandroidivachevivan.data.network.RetrofitNetworkClient
-import com.example.playlistmakerandroidivachevivan.data.network.TracksRepositoryImpl
-import com.example.playlistmakerandroidivachevivan.domain.api.TrackSearchInteractor
-import com.example.playlistmakerandroidivachevivan.domain.api.TracksRepository
-import com.example.playlistmakerandroidivachevivan.domain.impl.TrackSearchInteractorImpl
+import com.example.playlistmakerandroidivachevivan.data.di.repositoryModule
+import com.example.playlistmakerandroidivachevivan.ui.view_model.SearchViewModel
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
+import org.koin.core.module.dsl.viewModel
+import org.koin.dsl.module
 
 class MyApplication : Application() {
-
-    private fun getTracksRepository(): TracksRepository {
-        return TracksRepositoryImpl(RetrofitNetworkClient())
+    override fun onCreate() {
+        super.onCreate()
+        startKoin {
+            androidContext(this@MyApplication)
+            modules(repositoryModule, viewModelModule)
+        }
     }
+}
 
-    fun provideTrackSearchInteractor(): TrackSearchInteractor {
-        return TrackSearchInteractorImpl(getTracksRepository())
-    }
+private val viewModelModule = module {
+    viewModel { SearchViewModel(get()) }
 }
