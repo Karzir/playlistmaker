@@ -1,0 +1,33 @@
+package com.example.playlistmakerandroidivachevivan.ui.view_model
+
+import android.util.Log
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.playlistmakerandroidivachevivan.MyApplication
+import com.example.playlistmakerandroidivachevivan.domain.api.TrackSearchInteractor
+
+class TrackViewModel(
+    private val trackId: String,
+    private val tracksInteractor: TrackSearchInteractor,
+) : ViewModel() {
+
+    init {
+        Log.d("TEST", "init!: $trackId")
+    }
+
+    companion object {
+        fun getViewModelFactory(trackId: String): ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                val interactor = (this[APPLICATION_KEY] as MyApplication).provideTrackSearchInteractor()
+
+                TrackViewModel(
+                    trackId,
+                    interactor,
+                )
+            }
+        }
+    }
+}
