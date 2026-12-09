@@ -1,7 +1,10 @@
 package com.example.playlistmakerandroidivachevivan
 
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -95,7 +98,7 @@ fun SettingsScreen(
                     type = "text/plain"
                     putExtra(Intent.EXTRA_TEXT, shareMessage)
                 }
-                context.startActivity(Intent.createChooser(intent, shareChooserTitle))
+                context.startActivitySafely(Intent.createChooser(intent, shareChooserTitle))
             }
         )
 
@@ -109,7 +112,7 @@ fun SettingsScreen(
                     putExtra(Intent.EXTRA_SUBJECT, supportSubject)
                     putExtra(Intent.EXTRA_TEXT, supportBody)
                 }
-                context.startActivity(intent)
+                context.startActivitySafely(intent)
             }
         )
 
@@ -118,9 +121,17 @@ fun SettingsScreen(
             iconRes = R.drawable.ic_arrow_right,
             onClick = {
                 val intent = Intent(Intent.ACTION_VIEW, Uri.parse(offerUrl))
-                context.startActivity(intent)
+                context.startActivitySafely(intent)
             }
         )
+    }
+}
+
+private fun Context.startActivitySafely(intent: Intent) {
+    try {
+        startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(this, R.string.no_app_for_action, Toast.LENGTH_SHORT).show()
     }
 }
 
