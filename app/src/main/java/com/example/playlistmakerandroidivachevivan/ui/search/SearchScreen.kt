@@ -79,7 +79,12 @@ fun SearchScreen(
 
         BasicTextField(
             value = query,
-            onValueChange = { query = it },
+            onValueChange = { newQuery ->
+                if (newQuery != query) {
+                    query = newQuery
+                    searchViewModel.clearSearch()
+                }
+            },
             singleLine = true,
             textStyle = TextStyle(
                 color = Color(0xFF1A1B22),
